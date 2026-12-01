@@ -7,15 +7,15 @@
 
 import { runBot, LAMPORTS_PER_SOL } from './vendor/makefun-bot.ts';
 
-const BUY_LAMPORTS = LAMPORTS_PER_SOL / 20n; // 0.05 SOL per entry
+const BUY_LAMPORTS = LAMPORTS_PER_SOL / 50n; // 0.02 SOL per entry
 const MIN_REAL_QUOTE = 4n * LAMPORTS_PER_SOL; // liquidity floor
 const MIN_TRADES = 8;
-const MIN_RISE = 1.12; // enter early on a confirmed rise
+const MIN_RISE = 1.35; // price at least +35% over first seen
 const MAX_AGE_SLOTS = 2400; // only young coins (~16 min)
-const TAKE_PROFIT = 2.2;
+const TAKE_PROFIT = 1.5;
 const STOP_LOSS = 0.7;
-const MAX_HOLD_SLOTS = 1500;
-const STALL_SLOTS = 500;
+const MAX_HOLD_SLOTS = 900;
+const STALL_SLOTS = 300;
 const SLIPPAGE_BPS = 800;
 
 const seen = new Map(); // mint -> { firstPrice, firstSlot }
